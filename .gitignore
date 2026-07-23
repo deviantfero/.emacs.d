@@ -19,3 +19,8 @@ irony/
 /forge-database.sqlite
 /.cache/
 /eclipse.jdt.ls/
+/snippets/
+/packages/*
+!/packages/llm-shell-mode.el
+/memory/
+/tree-sitter/
