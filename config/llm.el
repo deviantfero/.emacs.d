@@ -1,7 +1,11 @@
-;;; package -- deviantfero's gpt.el -*- lexical-binding: t; -*-
+;;; package -- deviantfero's ai.el -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; File to configure lsp related packages without a specific language
 ;;; Code:
+
+(use-package projectile-llm-sessions
+  :load-path "~/.emacs.d/packages"
+  :commands (projectile-llm-sessions-claude projectile-llm-sessions-pi))
 
 (use-package gptel
   :after
@@ -16,4 +20,4 @@
   :bind
   (:map global-map
         ("C-c g" . gptel-send)))
-;;; gpt.el ends here
+;;; ai.el ends here

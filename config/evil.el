@@ -103,6 +103,8 @@
     "p g" 'counsel-projectile-rg
     "p t" 'projectile-run-vterm
     "p r" 'projectile-replace
-    "p c" 'projectile-compile-project))
+    "p c" 'projectile-compile-project
+    "p l c" 'projectile-llm-sessions-claude
+    "p l p" 'projectile-llm-sessions-pi))
 
 ;;; evil.el ends here

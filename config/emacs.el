@@ -51,7 +51,10 @@
   (projectile-mode +1)
   :bind (:map projectile-mode-map
 	          ("<f7>" . projectile-run-vterm)
-	          ("C-c p" . projectile-command-map))
+	          ("C-c p" . projectile-command-map)
+              :map projectile-command-map
+              ("x c" . projectile-llm-sessions-claude)
+	          ("x p" . projectile-llm-sessions-pi))
   :config
   (setq projectile-completion-system 'ivy)
   (setq projectile-switch-project-action 'projectile-dired))

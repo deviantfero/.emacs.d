@@ -4,20 +4,39 @@
 ;;; features
 ;;; Code:
 
-(defun counsel-vterm-sources (str pred _)
-  "Provides vterm buffers STR and PRED used by ivy."
+(defun counsel-vterm--buffers (pred)
+  "Return names of vterm buffers matching PRED."
   (mapcar #'buffer-name
           (cl-remove-if-not
            (lambda (buf)
-             (with-current-buffer buf
-               (eq major-mode 'vterm-mode)))
+             (and (with-current-buffer buf (eq major-mode 'vterm-mode))
+                  (funcall pred (buffer-name buf))))
            (buffer-list))))
 
+(defun counsel-vterm-sources (str pred _)
+  "Provides vterm buffers STR and PRED used by ivy."
+  (counsel-vterm--buffers
+   (lambda (name)
+     (string-match-p "^\\(\\*vterm\\|vterm:\\)" name))))
+
 (defun counsel-vterm ()
-  "Switch buffer to one terminal buffer."
+  "Switch buffer to a terminal buffer."
   (interactive)
   (ivy-read "Switch to Buffer: "
             #'counsel-vterm-sources
+            :action 'switch-to-buffer))
+
+(defun counsel-llm-sources (str pred _)
+  "Provides claude/pi session buffers STR and PRED used by ivy."
+  (counsel-vterm--buffers
+   (lambda (name)
+     (string-match-p "^\\*\\(claude\\|pi\\):" name))))
+
+(defun counsel-llm ()
+  "Switch buffer to a claude or pi session buffer."
+  (interactive)
+  (ivy-read "Switch to LLM session: "
+            #'counsel-llm-sources
             :action 'switch-to-buffer))
 
 (use-package ivy
@@ -37,6 +56,7 @@
         ("C-f" . counsel-find-file)
         ("C-x C-f" . counsel-find-file)
         ("C-x t" . counsel-vterm)
+        ("C-x l" . counsel-llm)
         ("C-g" . counsel-projectile-find-file)
         ("C-x /" . counsel-projectile-rg)
         ("C-x B" . ivy-switch-buffer-other-window)))
