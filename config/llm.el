@@ -3,9 +3,9 @@
 ;;; File to configure lsp related packages without a specific language
 ;;; Code:
 
-(use-package projectile-llm-sessions
+(use-package llm-shell-mode
   :load-path "~/.emacs.d/packages"
-  :commands (projectile-llm-sessions-claude projectile-llm-sessions-pi))
+  :commands (projectile-llm-shell-claude projectile-llm-shell-pi))
 
 (use-package gptel
   :after

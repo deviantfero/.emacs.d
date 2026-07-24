@@ -26,17 +26,19 @@
             #'counsel-vterm-sources
             :action 'switch-to-buffer))
 
-(defun counsel-llm-sources (str pred _)
-  "Provides claude/pi session buffers STR and PRED used by ivy."
-  (counsel-vterm--buffers
-   (lambda (name)
-     (string-match-p "^\\*\\(claude\\|pi\\):" name))))
+(defun llm-shell-sources (str pred _)
+  "Provides LLM shell session buffers STR and PRED used by ivy."
+  (mapcar #'buffer-name
+          (cl-remove-if-not
+           (lambda (buf)
+             (buffer-local-value 'llm-shell-mode buf))
+           (buffer-list))))
 
 (defun counsel-llm ()
-  "Switch buffer to a claude or pi session buffer."
+  "Switch buffer to an LLM shell session buffer."
   (interactive)
-  (ivy-read "Switch to LLM session: "
-            #'counsel-llm-sources
+  (ivy-read "Switch to LLM shell session: "
+            #'llm-shell-sources
             :action 'switch-to-buffer))
 
 (use-package ivy

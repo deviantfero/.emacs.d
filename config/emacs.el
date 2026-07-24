@@ -53,8 +53,8 @@
 	          ("<f7>" . projectile-run-vterm)
 	          ("C-c p" . projectile-command-map)
               :map projectile-command-map
-              ("x c" . projectile-llm-sessions-claude)
-	          ("x p" . projectile-llm-sessions-pi))
+              ("x c" . projectile-llm-shell-claude)
+	          ("x p" . projectile-llm-shell-pi))
   :config
   (setq projectile-completion-system 'ivy)
   (setq projectile-switch-project-action 'projectile-dired))
