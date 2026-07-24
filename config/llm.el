@@ -5,7 +5,11 @@
 
 (use-package llm-shell-mode
   :load-path "~/.emacs.d/packages"
-  :commands (projectile-llm-shell))
+  :commands (llm-shell projectile-llm-shell)
+  :hook
+  (vterm-copy-mode . (lambda ()
+                       (when (and llm-shell-mode (not vterm-copy-mode))
+                         (evil-emacs-state)))))
 
 (use-package gptel
   :after
