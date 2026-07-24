@@ -5,7 +5,7 @@
 
 (use-package llm-shell-mode
   :load-path "~/.emacs.d/packages"
-  :commands (projectile-llm-shell-claude projectile-llm-shell-pi))
+  :commands (projectile-llm-shell))
 
 (use-package gptel
   :after

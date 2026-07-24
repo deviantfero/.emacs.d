@@ -104,7 +104,6 @@
     "p t" 'projectile-run-vterm
     "p r" 'projectile-replace
     "p c" 'projectile-compile-project
-    "p l c" 'projectile-llm-shell-claude
-    "p l p" 'projectile-llm-shell-pi))
+    "p l" 'projectile-llm-shell))
 
 ;;; evil.el ends here
