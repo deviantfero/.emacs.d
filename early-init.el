@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (toggle-tool-bar-mode-from-frame -1)
 (add-to-list 'default-frame-alist '(font . "jetbrains mono 9"))
 (add-to-list 'default-frame-alist '(internal-border-width . 8))

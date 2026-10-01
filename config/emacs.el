@@ -24,6 +24,7 @@
    explicit-bash-args '("--login")
    backup-directory-alist '(("." . "~/.emacs.d/saves"))
    backup-by-copying t
+   right-fringe-width 0
    auto-save-default nil
    create-lockfiles nil
    dired-listing-switches "-ahl"
@@ -114,8 +115,6 @@
       (evil-insert-state)))
   (setq vterm-shell "/bin/zsh")
   (setq vterm-buffer-name-string "vterm: %s"))
-
-(use-package eterm-256color)
 
 (use-package which-key
   :config (which-key-mode 1)

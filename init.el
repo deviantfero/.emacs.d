@@ -254,7 +254,8 @@
 	"#b2b2b2"])
  '(auth-source-save-behavior nil)
  '(connection-local-criteria-alist
-   '(((:application tramp :protocol "kubernetes")
+   '(((:application vc-git) vc-git-connection-default-profile)
+	 ((:application tramp :protocol "kubernetes")
 	  tramp-kubernetes-connection-local-default-profile)
 	 ((:application eshell) eshell-connection-default-profile)
 	 ((:application tramp :protocol "flatpak")
@@ -263,7 +264,8 @@
 	  tramp-connection-local-default-system-profile
 	  tramp-connection-local-default-shell-profile)))
  '(connection-local-profile-alist
-   '((tramp-kubernetes-connection-local-default-profile
+   '((vc-git-connection-default-profile (vc-git--program-version))
+	 (tramp-kubernetes-connection-local-default-profile
 	  (tramp-config-check . tramp-kubernetes--current-context-data)
 	  (tramp-extra-expand-args 97
 							   (tramp-kubernetes--container
@@ -353,7 +355,8 @@
 	 (tramp-connection-local-default-system-profile
 	  (path-separator . ":") (null-device . "/dev/null"))))
  '(custom-safe-themes
-   '("b935a5b122b72942cede089a90421b5c8c114d792bcda28e9b33a2714e5ea93e"
+   '("84ba74869ce4c8384594c2e38f5340c4ef6eca23c3309a8277c02874002aafb4"
+	 "b935a5b122b72942cede089a90421b5c8c114d792bcda28e9b33a2714e5ea93e"
 	 "85d0f4bcc143d99685f42d5a21b1a13d12746b630f20f827d29a6fbc84b84611"
 	 "d89eaa6474421baa7ee18da6e591d2b716eea127a8433606c5683f5b92f04583"
 	 "9477e358369287961a7bbeb5236054975c0e05891b05248379d894dd4c4e2043"
@@ -401,6 +404,7 @@
  '(package-vc-selected-packages
    '((anaconda-mode :url "https://github.com/deviantfero/anaconda-mode")))
  '(pdf-view-midnight-colors '("#b2b2b2" . "#262626"))
+ '(safe-local-variable-directories '("/home/fernando/Code/kubiak/game-caviar/"))
  '(safe-local-variable-values '((engine . php)))
  '(scroll-bar-mode nil)
  '(setq ansi-term-color-vector)

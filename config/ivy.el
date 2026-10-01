@@ -49,6 +49,7 @@
   (ivy-mode 1))
 
 (use-package counsel
+  :after evil
   :config (counsel-mode 1)
   :bind
   (:map evil-normal-state-map
