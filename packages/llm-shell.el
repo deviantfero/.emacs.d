@@ -1,18 +1,26 @@
-;;; llm-shell-mode.el --- Open vterm LLM shell sessions -*- lexical-binding: t; -*-
+;;; llm-shell.el --- Open vterm LLM shell sessions -*- lexical-binding: t; -*-
 
 ;; Author: deviantfero
-;; Version: 0.4.0
-;; Keywords: projectile, vterm, claude, pi
+;; Version: 0.5.0
+;; Package-Requires: ((emacs "27.1"))
+;; Keywords: tools, vterm, claude, pi
 
 ;;; Commentary:
 
-;; Opens dedicated vterm buffers running LLM CLI tools, optionally
-;; rooted at the current projectile project directory.
+;; Opens dedicated vterm buffers running LLM CLI tools.  `llm-shell'
+;; roots the session at `default-directory' and has no dependency on
+;; projectile.  `projectile-llm-shell' roots it at the current
+;; projectile project instead; projectile is loaded only when that
+;; command is used.  Buffers get the `llm-shell-mode' minor mode.
 
 ;;; Code:
 
 (require 'vterm)
-(require 'projectile)
+
+(declare-function evil-emacs-state "evil-states")
+(declare-function projectile-project-p "projectile")
+(declare-function projectile-completing-read "projectile")
+(defvar projectile-known-projects)
 
 (defvar llm-shell-mode-map
   (let ((map (make-sparse-keymap)))
@@ -49,8 +57,8 @@
         (setq n (1+ n)))
       (format "%s<%d>" base n))))
 
-(defun llm-shell--open (tool command dir buf-name)
-  "Open a vterm buffer named BUF-NAME running COMMAND as TOOL rooted at DIR."
+(defun llm-shell--open (command dir buf-name)
+  "Open a vterm buffer named BUF-NAME running COMMAND rooted at DIR."
   (let* ((unique-name (llm-shell--unique-name buf-name))
          (buf (let ((default-directory dir)
                     (vterm-shell command))
@@ -58,7 +66,8 @@
                   (vterm unique-name)
                   (setq-local vterm-buffer-name-string nil)
                   (llm-shell-mode 1)
-                  (evil-emacs-state)
+                  (when (fboundp 'evil-emacs-state)
+                    (evil-emacs-state))
                   (current-buffer)))))
     (if llm-shell-display-other-window
         (switch-to-buffer-other-window buf)
@@ -77,19 +86,18 @@ When called interactively, prompts for the tool."
         (dir (expand-file-name default-directory)))
     (unless command
       (user-error "Unknown LLM tool: %s" tool))
-    (llm-shell--open (symbol-name tool)
-                     command
+    (llm-shell--open command
                      dir
                      (format "*%s: %s*" tool (abbreviate-file-name dir)))))
 
 (defun projectile-llm-shell--open (tool command)
-  "Open a vterm LLM shell for TOOL and COMMAND rooted at the current project root."
+  "Open a vterm LLM shell for TOOL running COMMAND at the current project root."
+  (require 'projectile)
   (let* ((root (or (projectile-project-p)
                    (projectile-completing-read "Switch to project: " projectile-known-projects)))
          (root (expand-file-name root))
          (project-name (file-name-nondirectory (directory-file-name root))))
-    (llm-shell--open tool
-                     command
+    (llm-shell--open command
                      root
                      (format "*%s: %s*" tool project-name))))
 
@@ -107,6 +115,6 @@ When called interactively, prompts for the tool."
       (user-error "Unknown LLM tool: %s" tool))
     (projectile-llm-shell--open (symbol-name tool) command)))
 
-(provide 'llm-shell-mode)
+(provide 'llm-shell)
 
-;;; llm-shell-mode.el ends here
+;;; llm-shell.el ends here
