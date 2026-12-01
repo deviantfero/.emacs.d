@@ -27,7 +27,7 @@
    right-fringe-width 0
    auto-save-default nil
    create-lockfiles nil
-   dired-listing-switches "-ahl"
+   dired-listing-switches "-ahl --group-directories-first"
    tab-width 4
    blink-matching-paren nil
    ispell-program-name (executable-find "hunspell")
