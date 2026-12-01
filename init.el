@@ -353,7 +353,8 @@
 	 (tramp-connection-local-default-shell-profile
 	  (shell-file-name . "/bin/sh") (shell-command-switch . "-c"))
 	 (tramp-connection-local-default-system-profile
-	  (path-separator . ":") (null-device . "/dev/null"))))
+	  (path-separator . ":") (null-device . "/dev/null")
+	  (exec-suffixes ""))))
  '(custom-safe-themes
    '("84ba74869ce4c8384594c2e38f5340c4ef6eca23c3309a8277c02874002aafb4"
 	 "b935a5b122b72942cede089a90421b5c8c114d792bcda28e9b33a2714e5ea93e"
@@ -385,10 +386,10 @@
  '(org-agenda-files '("/home/fernando/org/todo.org"))
  '(org-latex-compiler "xelatex")
  '(package-selected-packages
-   '(0x0 add-node-modules-path anaconda-mode apheleia atomic-chrome
-		 auctex cargo clojure-mode cmake-mode company-irony
-		 counsel-edit-mode counsel-projectile csv-mode dockerfile-mode
-		 dtrt-indent dumb-jump edit-indirect editorconfig elixir-mode
+   '(0x0 add-node-modules-path agent-shell apheleia atomic-chrome auctex
+		 cargo clojure-mode cmake-mode company-irony counsel-edit-mode
+		 counsel-projectile csv-mode dockerfile-mode dtrt-indent
+		 dumb-jump edit-indirect editorconfig elixir-mode
 		 eterm-256color evil-collection evil-commentary evil-leader
 		 evil-matchit evil-org evil-surround evil-visualstar
 		 exec-path-from-shell flutter flycheck-irony
@@ -396,7 +397,7 @@
 		 graphql-mode graphviz-dot-mode haml-mode iter2 ivy-rich
 		 lsp-dart lsp-ui magit meson-mode minions multi-line nvm
 		 org-bullets org-transclusion org-tree-slide ox-pandoc
-		 pdf-tools projectile-rails python-black python-mode pyvenv
+		 pdf-tools projectile-rails python-mode pyvenv pyvenv-auto
 		 rainbow-mode rubocop rust-mode rvm scss-mode smartparens
 		 string-inflection tide tree-sitter-langs treesit-auto
 		 undo-tree vterm web-mode which-key xclip yaml-mode

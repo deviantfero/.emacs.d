@@ -26,19 +26,32 @@
             #'counsel-vterm-sources
             :action 'switch-to-buffer))
 
-(defun llm-shell-sources (str pred _)
-  "Provides LLM shell session buffers STR and PRED used by ivy."
+(defun llm-shell-sources (_str _pred _)
+  "Provides `llm-shell-mode' buffer names used by ivy."
   (mapcar #'buffer-name
           (cl-remove-if-not
            (lambda (buf)
-             (buffer-local-value 'llm-shell-mode buf))
+             (and (boundp 'llm-shell-mode)
+                  (buffer-local-value 'llm-shell-mode buf)))
+           (buffer-list))))
+
+(defun agent-shell-sources (_str _pred _)
+  "Provides `agent-shell-mode' buffer names used by ivy."
+  (mapcar #'buffer-name
+          (cl-remove-if-not
+           (lambda (buf)
+             (provided-mode-derived-p
+              (buffer-local-value 'major-mode buf)
+              'agent-shell-mode))
            (buffer-list))))
 
 (defun counsel-llm ()
-  "Switch buffer to an LLM shell session buffer."
+  "Switch buffer to an LLM shell or agent-shell session buffer."
   (interactive)
-  (ivy-read "Switch to LLM shell session: "
-            #'llm-shell-sources
+  (ivy-read "Switch to LLM session: "
+            (lambda (str pred _)
+              (append (llm-shell-sources str pred nil)
+                      (agent-shell-sources str pred nil)))
             :action 'switch-to-buffer))
 
 (use-package ivy
