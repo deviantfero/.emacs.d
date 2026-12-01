@@ -3,13 +3,18 @@
 ;;; File to configure lsp related packages without a specific language
 ;;; Code:
 
-(use-package llm-shell-mode
+(use-package llm-shell
   :load-path "~/.emacs.d/packages"
   :commands (llm-shell projectile-llm-shell)
   :hook
   (vterm-copy-mode . (lambda ()
                        (when (and llm-shell-mode (not vterm-copy-mode))
                          (evil-emacs-state)))))
+
+(use-package agent-shell
+  :config
+  (setq agent-shell-anthropic-authentication
+        (agent-shell-anthropic-make-authentication :login t)))
 
 (use-package gptel
   :after
