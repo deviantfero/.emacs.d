@@ -9,9 +9,61 @@
   (setq window-size-fixed (if window-size-fixed nil t))
   (message "Window size is now %s" (if window-size-fixed "fixed" "flexible")))
 
-(use-package evil
+;; `evil-leader' must be enabled before `evil-mode' or it won't attach to
+;; initial buffers like *scratch*/*Messages* (per evil-leader's own docs).
+;; It `require's `evil' as a side effect, so `evil-want-keybinding' has to
+;; be set here in its :init, before that happens.
+(use-package evil-leader
+  :demand t
   :init
   (setq evil-want-keybinding nil)
+  :config
+  (global-evil-leader-mode)
+  (evil-leader/set-leader "<SPC>")
+  (setq evil-leader/in-all-states t)
+
+  ;; Top Level
+  (evil-leader/set-key
+    "b" 'switch-to-buffer
+    "r" 'reload-wpgtk
+    "k" 'kill-buffer
+    "'" 'counsel-evil-marks
+    "t" 'counsel-vterm
+    "l" 'magit-log-buffer-file
+    "s" 'string-inflection-cycle)
+
+  ;; Window Operations
+  (evil-leader/set-key
+    "g t" 'other-frame
+    "w e" 'web-mode-set-engine
+    "w s" 'evil-window-split
+    "w v" 'evil-window-vsplit
+    "w l" 'my/toggle-window-size-fixed)
+
+  ;; Git operations
+  (evil-leader/set-key
+    "g s" 'magit-status
+    "g l" 'magit-log-buffer-file
+    "g b" 'magit-blame
+    "g f" 'magit-find-file)
+
+  ;; Application launches
+  (evil-leader/set-key
+    "a t" 'vterm
+    "a d" 'dired)
+
+  ;; Project operations
+  (evil-leader/set-key
+    "p p" 'projectile-switch-project
+    "p f" 'projectile-find-file
+    "p g" 'counsel-projectile-rg
+    "p t" 'projectile-run-vterm
+    "p r" 'projectile-replace
+    "p c" 'projectile-compile-project
+    "p l" 'projectile-llm-shell))
+
+(use-package evil
+  :after evil-leader
   :config
   (evil-mode 1)
   (evil-set-undo-system 'undo-tree)
@@ -59,51 +111,5 @@
 (use-package evil-visualstar
   :after evil
   :config (global-evil-visualstar-mode))
-
-(use-package evil-leader
-  :config
-  (global-evil-leader-mode)
-  (evil-leader/set-leader "<SPC>")
-  (setq evil-leader/in-all-states t)
-
-  ;; Top Level
-  (evil-leader/set-key
-    "b" 'switch-to-buffer
-    "r" 'reload-wpgtk
-    "k" 'kill-buffer
-    "'" 'counsel-evil-marks
-    "t" 'counsel-vterm
-    "l" 'magit-log-buffer-file
-    "s" 'string-inflection-cycle)
-
-  ;; Window Operations
-  (evil-leader/set-key
-    "g t" 'other-frame
-    "w e" 'web-mode-set-engine
-    "w s" 'evil-window-split
-    "w v" 'evil-window-vsplit
-    "w l" 'my/toggle-window-size-fixed)
-
-  ;; Git operations
-  (evil-leader/set-key
-    "g s" 'magit-status
-    "g l" 'magit-log-buffer-file
-    "g b" 'magit-blame
-    "g f" 'magit-find-file)
-
-  ;; Application launches
-  (evil-leader/set-key
-    "a t" 'vterm
-    "a d" 'dired)
-
-  ;; Project operations
-  (evil-leader/set-key
-    "p p" 'projectile-switch-project
-    "p f" 'projectile-find-file
-    "p g" 'counsel-projectile-rg
-    "p t" 'projectile-run-vterm
-    "p r" 'projectile-replace
-    "p c" 'projectile-compile-project
-    "p l" 'projectile-llm-shell))
 
 ;;; evil.el ends here
