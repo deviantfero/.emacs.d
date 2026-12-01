@@ -15,13 +15,6 @@
 (use-package python-black
   :bind (("C-c b" . python-black-buffer)))
 
-(use-package anaconda-mode
-  :vc (:url "https://github.com/deviantfero/anaconda-mode"
-            :branch "master")
-  :bind (("C-c C-x" . next-error))
-  :hook
-  (python-mode . anaconda-mode))
-
 (use-package pyvenv
   :hook
   (anaconda-mode . pyvenv-mode))
