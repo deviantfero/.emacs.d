@@ -7,16 +7,16 @@
 ;;; Python
 (use-package python-mode
   :hook
+  ;; activate the venv before lsp starts so servers see the right env
+  (python-mode . pyvenv-auto-run)
   (python-mode . lsp)
   (python-mode . tree-sitter-hl-mode)
   :config
   (outline-minor-mode 0))
 
-(use-package python-black
-  :bind (("C-c b" . python-black-buffer)))
+(use-package pyvenv)
 
-(use-package pyvenv
-  :hook
-  (anaconda-mode . pyvenv-mode))
+(use-package pyvenv-auto
+  :commands pyvenv-auto-run)
 
 ;;; python.el ends here
