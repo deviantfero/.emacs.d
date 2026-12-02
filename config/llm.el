@@ -14,7 +14,10 @@
 (use-package agent-shell
   :config
   (setq agent-shell-anthropic-authentication
-        (agent-shell-anthropic-make-authentication :login t)))
+        (agent-shell-anthropic-make-authentication :login t))
+  :bind
+  (:map agent-shell-diff-mode-map
+        ("C-c C-c" . agent-shell-diff-accept-all)))
 
 (use-package gptel
   :after
