@@ -67,6 +67,8 @@
   :config
   (evil-mode 1)
   (evil-set-undo-system 'undo-tree)
+  (define-key evil-emacs-state-map (kbd "C-c ;") 'evil-normal-state)
+  (define-key evil-emacs-state-map (kbd "M-;") 'evil-normal-state)
   (define-key evil-normal-state-map (kbd "<f5>") 'compile)
   (define-key evil-normal-state-map (kbd "-") 'dired-jump)
   (define-key evil-normal-state-map (kbd "ga") 'align-regexp)

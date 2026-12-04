@@ -109,6 +109,7 @@
   :hook
   (vterm-copy-mode . meliache/evil-normal-in-vterm-copy-mode)
   :config
+  (add-to-list 'my/shell-evil-modes 'vterm-mode)
   (defun meliache/evil-normal-in-vterm-copy-mode ()
     (if (bound-and-true-p vterm-copy-mode)
         (evil-normal-state)
@@ -152,5 +153,18 @@
 ;;; use with firefox's Ghosttext
 (use-package atomic-chrome
   :config (atomic-chrome-start-server))
+
+(defvar my/shell-evil-modes nil
+  "Modes (major or minor) where Evil should use emacs state, not insert state.")
+
+(defun my/shell-evil-setup ()
+  "Switch to emacs state when entering insert state in a `my/shell-evil-modes' buffer."
+  (when (cl-some (lambda (mode)
+                   (or (and (boundp mode) (symbol-value mode))
+                       (derived-mode-p mode)))
+                 my/shell-evil-modes)
+    (evil-emacs-state)))
+
+(add-hook 'evil-insert-state-entry-hook #'my/shell-evil-setup)
 
 ;;; emacs.el ends here
