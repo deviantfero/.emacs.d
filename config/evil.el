@@ -60,7 +60,8 @@
     "p t" 'projectile-run-vterm
     "p r" 'projectile-replace
     "p c" 'projectile-compile-project
-    "p l" 'projectile-llm-shell))
+    "p l" 'projectile-llm-shell
+    "p a" 'agent-shell-new-shell))
 
 (use-package evil
   :after evil-leader

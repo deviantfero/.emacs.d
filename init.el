@@ -397,7 +397,7 @@
 		 exec-path-from-shell flutter flycheck-irony
 		 flycheck-pkg-config flycheck-rust gdscript-mode go-mode gptel
 		 graphql-mode graphviz-dot-mode haml-mode iter2 ivy-rich
-		 lsp-dart lsp-ui magit meson-mode minions multi-line nvm
+		 lsp-dart lsp-ui magit meson-mode minions mise multi-line nvm
 		 org-bullets org-transclusion org-tree-slide ox-pandoc
 		 pdf-tools projectile-rails python-mode pyvenv pyvenv-auto
 		 rainbow-mode rubocop rust-mode rvm scss-mode smartparens
