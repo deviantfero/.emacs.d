@@ -6,14 +6,14 @@
 (use-package llm-shell
   :load-path "~/.emacs.d/packages"
   :commands (llm-shell projectile-llm-shell)
-  :config
-  (add-to-list 'my/shell-evil-modes 'llm-shell-mode)
   :hook
   (vterm-copy-mode . (lambda ()
                        (when (and llm-shell-mode (not vterm-copy-mode))
                          (evil-emacs-state)))))
 
 (use-package agent-shell
+  :hook
+  (agent-shell-mode . my/evil-prefer-emacs-state)
   :config
   (add-to-list 'my/shell-evil-modes 'agent-shell-mode)
   (setqagent-shell-anthropic-default-session-mode-id "default"

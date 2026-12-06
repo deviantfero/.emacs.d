@@ -54,7 +54,8 @@
 	          ("<f7>" . projectile-run-vterm)
 	          ("C-c p" . projectile-command-map)
               :map projectile-command-map
-              ("x l" . projectile-llm-shell))
+              ("x l" . projectile-llm-shell)
+              ("x a" . agent-shell-new-shell))
   :config
   (setq projectile-completion-system 'ivy)
   (setq projectile-switch-project-action 'projectile-dired))
@@ -87,11 +88,9 @@
   :bind (:map dired-mode-map
 	          ("M-Y" . diredp-copy-abs-filenames-as-kill)))
 
-(use-package asdf
-  :ensure nil
-  :load-path "~/.emacs.d/packages/"
+(use-package mise
   :config
-  (asdf-enable))
+  (after-init . global-mise-mode))
 
 (use-package too-long-lines-mode
   :ensure nil
@@ -105,11 +104,23 @@
 (use-package xclip
   :config (xclip-mode 1))
 
+(defun my/evil-insert-to-emacs-state ()
+  "Leave insert state for emacs state."
+  (when (evil-insert-state-p)
+    (evil-emacs-state)))
+
+(defun my/evil-prefer-emacs-state ()
+  "Use emacs state instead of insert state in the current buffer.
+Meant for shell mode hooks.  Switching after the command finishes, instead
+of from `evil-insert-state-entry-hook', avoids leaving `evil-state' stale
+with insert-state keymaps (C-n, C-p) still active."
+  (add-hook 'post-command-hook #'my/evil-insert-to-emacs-state nil t))
+
 (use-package vterm
   :hook
+  (vterm-mode . my/evil-prefer-emacs-state)
   (vterm-copy-mode . meliache/evil-normal-in-vterm-copy-mode)
   :config
-  (add-to-list 'my/shell-evil-modes 'vterm-mode)
   (defun meliache/evil-normal-in-vterm-copy-mode ()
     (if (bound-and-true-p vterm-copy-mode)
         (evil-normal-state)
@@ -153,18 +164,5 @@
 ;;; use with firefox's Ghosttext
 (use-package atomic-chrome
   :config (atomic-chrome-start-server))
-
-(defvar my/shell-evil-modes nil
-  "Modes (major or minor) where Evil should use emacs state, not insert state.")
-
-(defun my/shell-evil-setup ()
-  "Switch to emacs state when entering insert state in a `my/shell-evil-modes' buffer."
-  (when (cl-some (lambda (mode)
-                   (or (and (boundp mode) (symbol-value mode))
-                       (derived-mode-p mode)))
-                 my/shell-evil-modes)
-    (evil-emacs-state)))
-
-(add-hook 'evil-insert-state-entry-hook #'my/shell-evil-setup)
 
 ;;; emacs.el ends here
